@@ -1,0 +1,6 @@
+@NetCoreAngularUdemy.Server_HostAddress = http://localhost:5288
+
+GET {{NetCoreAngularUdemy.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

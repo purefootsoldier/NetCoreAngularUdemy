@@ -1,0 +1,26 @@
+<table>
+  <thead>
+    <tr>
+      <th><strong> # </strong></th>
+      <th><strong>Nombre Libro</strong></th>
+      <th><strong>Descripcion</strong></th>
+      <th><strong>Precio</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor=" let prod of listaProductos">
+      <td>
+        {{prod.id}}
+      </td>
+      <td class="text-primary">
+        <strong>{{prod.nombre}}</strong>
+      </td>
+      <td>
+        {{prod.descripcion}}
+      </td>
+      <td class="text-success">
+        {{prod.precio}}
+      </td>
+    </tr>
+  </tbody>
+</table>
