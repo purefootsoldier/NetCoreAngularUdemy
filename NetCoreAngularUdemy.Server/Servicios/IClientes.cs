@@ -3,7 +3,7 @@ using NetCoreAngularUdemy.Server.Modelos.ViewModels;
 
 namespace NetCoreAngularUdemy.Server.Servicios
 {
-    public interface ICliente
+    public interface IClientes
     {
         public List<Cliente> DameClientes();
 

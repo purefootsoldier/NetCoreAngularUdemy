@@ -1,8 +1,9 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using NetCoreAngularUdemy.Server.Modelos;
 using NetCoreAngularUdemy.Server.Servicios;
-using System.Text;
 using NLog.Extensions.Logging;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 string cors = "ConfigurarCors";
@@ -25,6 +26,7 @@ builder.Services.AddLogging(loggingBuilder =>
     loggingBuilder.AddNLog("nlog.config");
 });
 builder.Services.AddScoped<IProductos, ProductosServicio>();
+builder.Services.AddScoped<IClientes, ClientesServicio>();
 //JWT
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
 {

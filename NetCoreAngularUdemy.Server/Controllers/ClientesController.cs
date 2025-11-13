@@ -11,13 +11,13 @@ namespace NetCoreAngularUdemy.Server.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
-    public class ClientesController : Controller
+    public class ClientesController : ControllerBase
     {
         private readonly ILogger<ClientesController> log;
-        private ICliente clientesServicio; 
-        public ClientesController(ILogger<ClientesController> l, ICliente clitentesServicio) {
-            this.clientesServicio = clitentesServicio;
+        private IClientes clientesServicio; 
+        public ClientesController(ILogger<ClientesController> l, IClientes clitentesServicio) {
             this.log = l;
+            this.clientesServicio = clitentesServicio;
         }
 
         [HttpGet]

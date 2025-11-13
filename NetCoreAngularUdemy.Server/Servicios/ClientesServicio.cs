@@ -5,7 +5,7 @@ using System.Text;
 
 namespace NetCoreAngularUdemy.Server.Servicios
 {
-    public class ClientesServicio: ICliente
+    public class ClientesServicio: IClientes
     {
         private readonly IConfiguration configuration;
 
@@ -27,15 +27,23 @@ namespace NetCoreAngularUdemy.Server.Servicios
         }
         public void AgregarCliente(ClienteViewModel clienteVM)
         {
-            
             byte[] keyByte = new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 };
             Util util = new Util(keyByte);
+
             using (AngularNetcoreCursoContext db = new AngularNetcoreCursoContext())
             {
-                Cliente cliente = db.Clientes.Single(cli => cli.Email == clienteVM.email);
-                cliente.Nombre = clienteVM.nombre;
-                cliente.Password = Encoding.ASCII.GetBytes(util.EncryptText(clienteVM.pass, configuration["ClaveCifrado"]));
-                db.Entry(cliente).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                // prevent duplicates
+                if (db.Clientes.Any(cli => cli.Email == clienteVM.email))
+                    throw new InvalidOperationException("A customer with that email already exists.");
+                var cliente = new Cliente
+                {
+                    Nombre = clienteVM.nombre,
+                    Email = clienteVM.email,
+                    Password = Encoding.ASCII.GetBytes(util.EncryptText(clienteVM.pass, configuration["ClaveCifrado"])),
+                    FechaDeAlta = DateTime.Now
+                };
+
+                db.Clientes.Add(cliente);
                 db.SaveChanges();
             }
             

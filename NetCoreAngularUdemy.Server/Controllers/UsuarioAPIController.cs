@@ -27,8 +27,8 @@ namespace NetCoreAngularUdemy.Server.Controllers
         [HttpPost("Alta")]
         public IActionResult AltaUsuario(AuthAPI usuarioAPI)
         {
-
             Resultado res = new Resultado();
+
             try
             {
                 byte[] keyByte = new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 };
